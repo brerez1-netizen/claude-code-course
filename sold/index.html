@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתוכנית להדמיה: שני ספקים על אותה דירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2a33;--yel:#ffd84d;--paper:#fff4d6;--grey:#5b6670;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:repeating-linear-gradient(135deg,rgba(30,42,51,.035) 0 2px,transparent 2px 22px);color:var(--navy);font-family:'Varela Round',Arial,sans-serif;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:56px 24px 48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header .wrap{padding:0}
+.kick{display:inline-block;background:var(--yel);color:var(--navy);border:2px solid var(--navy);padding:2px 14px;font-weight:700;font-size:15px}
+h1,h2,h3{font-family:'Secular One',Arial,sans-serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,52px);margin:16px 0 12px}
+header p{max-width:62ch;color:#dce4ea;margin:0 0 10px;font-size:18px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.steps span{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:4px 14px;font-size:15px}
+.room{padding:44px 0 8px;border-bottom:2px dashed rgba(30,42,51,.25)}
+h2{font-size:32px;margin:0 0 18px} h2 small{font-family:'Varela Round';font-size:16px;color:var(--grey);margin-inline-start:8px}
+h3{font-size:24px;margin:34px 0 14px}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--grey);margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{font:inherit;font-size:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:3px 12px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.tabs button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c4541f;outline-offset:2px}
+.cmp{position:relative;border:3px solid var(--navy);border-radius:12px;box-shadow:6px 6px 0 var(--navy);overflow:hidden;background:#fff;touch-action:pan-y}
+.cmp{aspect-ratio:3/2}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1e2a33;display:block}.cmp img[hidden]{display:none}
+.cmp .top{clip-path:inset(0 0 0 var(--p))}
+
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--yel);box-shadow:0 0 0 1px var(--navy);pointer-events:none}
+.cmp.isclay::after,.cmp.isclay .lab,.cmp.isclay input{display:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;direction:ltr}
+.lab{position:absolute;top:10px;background:var(--navy);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px;pointer-events:none}
+.la{right:10px} .lb{left:10px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:28px}
+.sheets img{width:100%;height:auto;display:block;border:3px solid var(--navy);border-radius:8px;background:#fff;box-shadow:6px 6px 0 var(--navy)}
+footer{padding:36px 0 60px;font-size:15px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap">
+<span class="kick">קורס AI בתהליכי תכנון · דוגמה מהסטודיו</span>
+<h1>מתוכנית להדמיה: שני ספקים על אותה דירה</h1>
+<p>דירה אמיתית, עם ארבעה חללים. כל הדמיה יצאה ממודל תלת-ממדי שנבנה במידות של תוכנית האוטוקאד, ולכן החלון, הדלת והאסלה נשארים במקום. מה שמשתנה בין ספק א' לספק ב' הוא רק החומרים, כפי שצולמו באולמות.</p>
+<p>גוררים על התמונה כדי לעבור בין הספקים. הכפתור "המודל" מראה את מה שה-AI קיבל: גאומטריה בלי חומר.</p>
+<div class="steps"><span>1. Claude קורא את ה-DWG</span><span>2. מודל במידות</span><span>3. חימר ומפת חומרים</span><span>4. הדמיה לכל ספק</span><span>5. פריסות לקבלן וללקוח</span></div>
+</div></header>
+<main class="wrap"><section class="room"><h2>חדר אמבטיה כללי <small>348 × 170 ס"מ</small></h2><div class="views"><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/bth1_0_b.jpg" alt="מהדלת: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/bth1_0_a.jpg" alt="מהדלת: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/bth1_0_clay.jpg" alt="מהדלת: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>מהדלת</figcaption></figure><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/bth1_1_b.jpg" alt="מקצה האמבטיה: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/bth1_1_a.jpg" alt="מקצה האמבטיה: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/bth1_1_clay.jpg" alt="מקצה האמבטיה: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>מקצה האמבטיה</figcaption></figure></div><h3>הפריסות</h3><div class="sheets">
+<figure><a href="img/bth1_pro.jpg" target="_blank" rel="noopener"><img src="img/bth1_pro.jpg" alt="חדר אמבטיה כללי: תוכנית ריצוף וארבע פריסות קירות מתוך שרטוט האוטוקאד, 1:25"></a><figcaption><b>מקצועית:</b> תוכנית ריצוף וארבע חזיתות מתוך קובץ האוטוקאד, לקבלן</figcaption></figure>
+<figure><a href="img/bth1_ren.jpg" target="_blank" rel="noopener"><img src="img/bth1_ren.jpg" alt="חדר אמבטיה כללי: גיליון פריסות מרונדר עם החומרים האמיתיים"></a><figcaption><b>מרונדרת:</b> אותן חזיתות, מרונדרות מהמודל בחומרים שנבחרו, ללקוח</figcaption></figure>
+</div></section><section class="room"><h2>חדר רחצה הורים <small>258 × 155 ס"מ</small></h2><div class="views"><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/bth2_0_b.jpg" alt="אל המקלחון: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/bth2_0_a.jpg" alt="אל המקלחון: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/bth2_0_clay.jpg" alt="אל המקלחון: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>אל המקלחון</figcaption></figure><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/bth2_1_b.jpg" alt="אל הארון והאסלה: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/bth2_1_a.jpg" alt="אל הארון והאסלה: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/bth2_1_clay.jpg" alt="אל הארון והאסלה: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>אל הארון והאסלה</figcaption></figure></div><h3>הפריסות</h3><div class="sheets">
+<figure><a href="img/bth2_pro.jpg" target="_blank" rel="noopener"><img src="img/bth2_pro.jpg" alt="חדר רחצה הורים: תוכנית ריצוף וארבע פריסות קירות מתוך שרטוט האוטוקאד, 1:25"></a><figcaption><b>מקצועית:</b> תוכנית ריצוף וארבע חזיתות מתוך קובץ האוטוקאד, לקבלן</figcaption></figure>
+<figure><a href="img/bth2_ren.jpg" target="_blank" rel="noopener"><img src="img/bth2_ren.jpg" alt="חדר רחצה הורים: גיליון פריסות מרונדר עם החומרים האמיתיים"></a><figcaption><b>מרונדרת:</b> אותן חזיתות, מרונדרות מהמודל בחומרים שנבחרו, ללקוח</figcaption></figure>
+</div></section><section class="room"><h2>שירותי אורחים <small>185 × 140 ס"מ</small></h2><div class="views"><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/wc_0_b.jpg" alt="מהדלת אל קיר האסלה: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/wc_0_a.jpg" alt="מהדלת אל קיר האסלה: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/wc_0_clay.jpg" alt="מהדלת אל קיר האסלה: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>מהדלת אל קיר האסלה</figcaption></figure><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/wc_1_b.jpg" alt="אל הכיור והדלת: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/wc_1_a.jpg" alt="אל הכיור והדלת: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/wc_1_clay.jpg" alt="אל הכיור והדלת: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>אל הכיור והדלת</figcaption></figure></div><h3>הפריסות</h3><div class="sheets">
+<figure><a href="img/wc_pro.jpg" target="_blank" rel="noopener"><img src="img/wc_pro.jpg" alt="שירותי אורחים: תוכנית ריצוף וארבע פריסות קירות מתוך שרטוט האוטוקאד, 1:25"></a><figcaption><b>מקצועית:</b> תוכנית ריצוף וארבע חזיתות מתוך קובץ האוטוקאד, לקבלן</figcaption></figure>
+<figure><a href="img/wc_ren.jpg" target="_blank" rel="noopener"><img src="img/wc_ren.jpg" alt="שירותי אורחים: גיליון פריסות מרונדר עם החומרים האמיתיים"></a><figcaption><b>מרונדרת:</b> אותן חזיתות, מרונדרות מהמודל בחומרים שנבחרו, ללקוח</figcaption></figure>
+</div></section><section class="room"><h2>מגורים ומטבח <small>570 × 930 ס"מ</small></h2><div class="views"><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/liv_0_b.jpg" alt="מהמטבח אל הוויטרינה: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/liv_0_a.jpg" alt="מהמטבח אל הוויטרינה: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/liv_0_clay.jpg" alt="מהמטבח אל הוויטרינה: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>מהמטבח אל הוויטרינה</figcaption></figure><figure class="view">
+<div class="tabs" role="group" aria-label="בחירת תצוגה"><button data-k="clay">המודל</button><button data-k="cmp" class="on">ספק א' מול ספק ב'</button></div>
+<div class="cmp" style="--p:50%">
+<img src="img/liv_1_b.jpg" alt="מהוויטרינה אל המטבח: הדמיה בחומרים של ספק ב'">
+<img class="top" src="img/liv_1_a.jpg" alt="מהוויטרינה אל המטבח: הדמיה בחומרים של ספק א'">
+<img class="clay" src="img/liv_1_clay.jpg" alt="מהוויטרינה אל המטבח: מודל חימר במידות התוכנית" hidden>
+<span class="lab la">ספק א'</span><span class="lab lb">ספק ב'</span>
+<input type="range" min="0" max="100" value="50" aria-label="גרירה בין ספק א' לספק ב'">
+</div><figcaption>מהוויטרינה אל המטבח</figcaption></figure></div></section></main>
+<footer class="wrap">ההדמיות עקרוניות: הרהיטים להמחשה, והגוונים יכולים להיות שונים מהאריח במציאות. פרטי הלקוח והכתובת הוסרו מהגיליונות. ארז ברוכי, לקורס AI בתהליכי תכנון.</footer>
+<script>
+document.querySelectorAll('.view').forEach(v=>{
+  const c=v.querySelector('.cmp'),r=c.querySelector('input'),clay=c.querySelector('.clay');
+  r.addEventListener('input',()=>c.style.setProperty('--p',(100-r.value)+'%'));
+  v.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    v.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    const isClay=b.dataset.k==='clay'; clay.hidden=!isClay; c.classList.toggle('isclay',isClay);
+  }));
+});
+</script>
+</body></html>

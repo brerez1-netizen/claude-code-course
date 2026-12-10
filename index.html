@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת Claude Code: הנחיות לסטודנטים</title>
+<meta name="claude:search" content="דף הנחיות בעברית לסטודנטים בקורס ה-AI: איך פותחים מנוי Claude Pro בלי ליפול לאתר מתחזה, איך מתקינים Claude Code באפליקציית Claude, איפה שומרים את קבצי ההדגמה (בריף ותוכנית דירה) ואיך בודקים שהכל עובד. דף תוכן בגווני חום וקרם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    direction: rtl;
+    --espresso:#321a10; --cream:#f0d5b7; --academy:#35465a; --art:#5e1f2e;
+    --surface:var(--cream); --surface-raised:rgba(255,255,255,.5);
+    --ink:var(--espresso); --ink-muted:rgba(50,26,16,.75); --line:rgba(50,26,16,.3);
+    --font-sans:Heebo,"Arial Hebrew",Arial,sans-serif;
+    --mono:Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-size:17px;line-height:1.6;margin:0}
+  .page{max-width:760px;margin:0 auto;padding:40px 22px 72px}
+  p{margin:0 0 .7em}
+  a{color:var(--academy)}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px}
+  .eyebrow{font-size:14px;font-weight:700;color:var(--ink-muted);margin-bottom:8px}
+  h1{font-weight:900;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 8px}
+  .tag{color:var(--ink-muted);margin:0}
+  nav{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  nav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:9999px;padding:3px 12px}
+  nav a:hover{border-color:var(--ink)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  section{margin-top:38px;scroll-margin-top:16px}
+  h2{font-weight:900;font-size:clamp(22px,3.4vw,27px);margin:0 0 4px}
+  h2 .n{display:inline-block;min-width:1.6em;color:var(--ink-muted)}
+  .sub{color:var(--ink-muted);font-size:16px;margin:0 0 14px}
+  h3{font-size:17px;font-weight:700;margin:20px 0 6px}
+  ol,ul{margin:0 0 10px;padding-inline-start:22px}
+  li{margin-bottom:7px}
+  .wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface-raised);margin-bottom:10px;border-radius:4px}
+  table{border-collapse:collapse;width:100%;font-size:16px}
+  th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{font-size:13.5px;font-weight:700;color:var(--ink-muted);border-bottom:1px solid var(--ink)}
+  tbody tr:last-child td{border-bottom:0}
+  code,pre{font-family:var(--mono);font-size:15px;direction:ltr;unicode-bidi:isolate}
+  code{background:var(--surface-raised);padding:1px 5px;border-radius:2px}
+  pre{background:var(--espresso);color:var(--cream);padding:12px 14px;border-radius:4px;overflow-x:auto;text-align:left;margin:6px 0 12px}
+  pre.he{direction:rtl;text-align:right;font-family:var(--font-sans);font-size:16px;line-height:1.6;white-space:pre-wrap}
+  .note{border-inline-start:3px solid var(--ink);background:var(--surface-raised);padding:10px 14px;margin:12px 0}
+  .warn{border-inline-start:5px solid var(--art)}
+  .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 16px}
+  .file{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface-raised);border:1px solid var(--line);border-radius:4px;padding:12px}
+  .file:hover{border-color:var(--ink)}
+  .file img{width:64px;height:64px;object-fit:cover;border:1px solid var(--line);background:#fff;flex:none}
+  .file .ic{width:64px;height:64px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:#fff;font-weight:900;font-size:15px}
+  .file b{display:block;font-size:17px}
+  .file span{font-size:14px;color:var(--ink-muted)}
+  .path{display:inline-block;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;background:var(--espresso);color:var(--cream);padding:2px 8px;border-radius:3px;font-size:15px}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-muted);font-size:13.5px}
+  @media print{
+    body{background:#fff;color:#000;font-size:11pt}
+    nav{display:none}
+    pre,.path{background:#fff;color:#000;border:1px solid #999}
+    section{break-inside:avoid;margin-top:18px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">קורס ה-AI · ארז ברוכי ונעמה עילם · מפגש Claude Code</div>
+  <h1>מתקינים Claude Code</h1>
+  <p class="tag">מנוי, התקנה ובדיקה ראשונה, ואיפה לשמור את קבצי ההדגמה. אפשר להתקין לפני המפגש, בכיתה איתנו, או בבית אחריו.</p>
+  <p class="note" style="margin-top:14px"><b>המפגש: יום שלישי, 15.12, בשעה 14:15.</b> מי שמתקין בכיתה מגיע עם מחשב נייד, מטען וכרטיס אשראי.</p>
+  <nav>
+    <a href="#need">מה צריך</a>
+    <a href="#files">קבצי ההדגמה</a>
+    <a href="#pay">מנוי</a>
+    <a href="#install">התקנה</a>
+    <a href="#start">מתחילים לבד</a>
+    <a href="#try">לנסות</a>
+  </nav>
+</header>
+
+<section id="need">
+  <h2><span class="n">1</span>מה צריך</h2>
+  <ul>
+    <li><b>מחשב נייד</b> עם Windows 10 מעודכן (גרסה 1809 ומעלה) או Mac עם macOS 13 ומעלה, ומטען.</li>
+    <li><b>מנוי Claude Pro:</b> 20 דולר לחודש, או 17 לחודש בתשלום שנתי. בחשבון החינמי Claude Code לא זמין. מי שפותח מנוי בכיתה מביא כרטיס אשראי.</li>
+    <li><b>לא צריך</b> ידע בתכנות, Node או הרשאות מנהל.</li>
+  </ul>
+  <div class="note warn"><b>כבר קרה בקורס: סטודנטית שילמה לאתר אחר.</b> בגוגל יש מודעות ואתרים שמתחזים ל-Claude ומוכרים "מנוי" או "הורדה".
+    <ul style="margin-top:8px">
+      <li>מקלידים את הכתובת ביד. לא מחפשים בגוגל ולא לוחצים על מודעה.</li>
+      <li>ההורדה חינמית. מי שמבקש כסף על ההורדה הוא לא Anthropic, החברה של Claude.</li>
+      <li>משלמים רק מתוך החשבון שלכם ב-claude.ai, אחרי שנכנסתם אליו.</li>
+    </ul>
+  </div>
+  <h3>הכתובות הרשמיות, ורק הן</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>מה</th><th>כתובת</th></tr></thead>
+    <tbody>
+      <tr><td>חשבון ומנוי</td><td><a href="https://claude.ai">claude.ai</a></td></tr>
+      <tr><td>מחירים</td><td><a href="https://claude.com/pricing">claude.com/pricing</a></td></tr>
+      <tr><td>הורדת האפליקציה</td><td><a href="https://claude.com/download">claude.com/download</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>כתובת אחרת, גם אם מופיעה בה המילה Claude, היא לא שלהם.</p>
+</section>
+
+<section id="files">
+  <h2><span class="n">2</span>קבצי ההדגמה</h2>
+  <p class="sub">בריף ותוכנית של דירה בדויה, 4 חדרים ו-87 מ"ר. עליהם נעבוד במפגש.</p>
+
+  <h3>קודם יוצרים תיקייה</h3>
+  <p>Claude Code קורא כל מה שנמצא בתיקייה שפותחים בו. לכן עובדים בתיקייה ייעודית לקורס, ולא על שולחן העבודה, לא בתיקיית "הורדות" ולא בתיקיית הבית.</p>
+  <ol>
+    <li>פותחים את <b>מסמכים</b> (Documents) ויוצרים בה תיקייה בשם <span class="path">claude</span>. זו תיקיית הקורס.</li>
+    <li>בתוך <span class="path">claude</span> יוצרים תיקייה בשם <span class="path">demo</span>.</li>
+  </ol>
+  <p>הנתיב המלא שיוצא:</p>
+  <ul>
+    <li>Windows: <span class="path">C:\Users\השם-שלכם\Documents\claude\demo</span></li>
+    <li>Mac: <span class="path">~/Documents/claude/demo</span></li>
+  </ul>
+
+  <h3>מורידים את שני הקבצים</h3>
+  <div class="files">
+    <a class="file" href="https://drive.google.com/uc?id=1HLd8N4_QAcS7MbG_UbHkU6WKU82BVYdu&amp;export=download" target="_blank" rel="noopener">
+      <span class="ic">PDF</span>
+      <span><b>בריף-דירה.pdf</b><span>עמוד אחד: הלקוחות, הבקשות והבניין</span></span>
+    </a>
+    <a class="file" href="https://drive.google.com/uc?id=18JdLg_3VoQBRuc_m6IL31uOUPr_uG0sU&amp;export=download" target="_blank" rel="noopener">
+      <img src="files/plan.png" alt="תוכנית מצב קיים של הדירה">
+      <span><b>תוכנית-דירה.png</b><span>מצב קיים עם מידות פנים</span></span>
+    </a>
+  </div>
+
+  <p style="font-size:15px">הקבצים נמצאים ב-Google Drive. אם הכפתור לא מוריד, פותחים את <a href="https://drive.google.com/drive/folders/1qN2GJJxAQe5gXpx1l_R6hSKYqxzOtIob" target="_blank" rel="noopener">תיקיית הקבצים ב-Drive</a> ומורידים משם.</p>
+
+  <h3>ומעבירים אותם לתיקייה</h3>
+  <ol>
+    <li>הדפדפן שומר את הקבצים ב<b>הורדות</b> (Downloads).</li>
+    <li>פותחים את "הורדות", מסמנים את שני הקבצים וגוררים אותם לתיקייה <span class="path">demo</span>.</li>
+    <li>בודקים: בתיקייה <span class="path">demo</span> יש עכשיו שני קבצים, ושום דבר אחר.</li>
+  </ol>
+  <div class="note">מי שהקובץ נפתח לו בדפדפן במקום לרדת: לחיצה ימנית על הקישור, ואז "שמירת קישור בשם" (Save link as), ושומרים ישר לתיקייה <span class="path">demo</span>.</div>
+</section>
+
+<section id="pay">
+  <h2><span class="n">3</span>פותחים מנוי Pro</h2>
+  <ol>
+    <li><b>מקלידים claude.ai</b> בשורת הכתובת, ונרשמים או נכנסים לחשבון.</li>
+    <li><b>מסתכלים על שורת הכתובת</b> לפני כל לחיצה על תשלום. אם היא לא מתחילה ב-claude.ai או ב-claude.com, סוגרים את הלשונית.</li>
+    <li><b>משדרגים ל-Pro מתוך החשבון</b>, בכרטיס אשראי. המנוי מתחדש כל חודש עד שמבטלים.</li>
+    <li><b>מי שכבר שילם במקום אחר</b>, או לא בטוח איפה שילם: עוצרים כאן, ומראים לנו את המייל או את החיוב.</li>
+  </ol>
+</section>
+
+<section id="install">
+  <h2><span class="n">4</span>מתקינים</h2>
+
+  <h3>אפליקציית Claude</h3>
+  <ol>
+    <li>מורידים מ-<a href="https://claude.com/download">claude.com/download</a> את הגרסה למחשב שלכם.</li>
+    <li>מריצים את הקובץ שירד. ב-Mac גוררים את האפליקציה לתיקיית Applications.</li>
+    <li>פותחים ונכנסים עם אותו חשבון ששילמתם בו.</li>
+    <li>עוברים ללשונית <b>Code</b>. מתחת לתיבת הכתיבה בוחרים <b>This computer</b>, ולידו את התיקייה <span class="path">demo</span>.</li>
+    <li>באותה שורה, בצד ימין, כתוב <b>Auto</b>. לוחצים ומחליפים ל-<b>Manual</b>. ככה Claude שואל לפני כל פעולה, ואתם רואים מה הוא עומד לעשות.</li>
+    <li>אם מופיעה שאלה אם סומכים על התיקייה, מאשרים. זו תיקייה שיצרתם.</li>
+  </ol>
+
+</section>
+
+<section id="start">
+  <h2><span class="n">5</span>אחרי ההתקנה: מתחילים לבד</h2>
+  <p class="sub">אותם ארבעה צעדים שעושים בכיתה. בבית עושים אותם על תיקייה של עבודה אמיתית.</p>
+  <ol>
+    <li><b>פותחים תיקייה.</b> לשונית Code, למטה This computer, ובוחרים את התיקייה עם החומר.</li>
+    <li><b>כותבים כללים.</b> קובץ בשם CLAUDE.md בתוך התיקייה, שהוא קורא בתחילת כל שיחה. יוצרים אותו מהחלונית (Instructions ואז Add), או מבקשים ממנו ליצור אותו.</li>
+    <li><b>נותנים משימה</b> שמתייחסת לקבצים בתיקייה. כשהוא שואל רשות לכתוב קובץ, קוראים מה הוא מבקש ומאשרים.</li>
+    <li><b>בודקים את הקובץ שנוצר.</b> התוצר הראשון הוא טיוטה. מה שלא טוב כותבים לו באותה שיחה, ומה שחוזר על עצמו מוסיפים ל-CLAUDE.md.</li>
+  </ol>
+  <h3>CLAUDE.md לדוגמה</h3>
+<pre class="he"># התיקייה שלי
+- עונים בעברית.
+- כל קובץ שנוצר נשמר בתיקייה "תוצרים", עם התאריך בשם.
+- לא דורסים קובץ קיים.</pre>
+  <h3>שני מקשים שכדאי להכיר</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>מה</th><th>מה זה עושה</th></tr></thead>
+    <tbody>
+      <tr><td><code>Esc</code></td><td>עוצר אותו באמצע עבודה.</td></tr>
+      <tr><td><code>/clear</code></td><td>מתחיל שיחה חדשה. הכללים ב-CLAUDE.md נשארים.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="try">
+  <h2><span class="n">6</span>לנסות בעצמכם</h2>
+  <p class="sub">הדברים שהראינו בסוף המפגש, כולם נבנו עם Claude.</p>
+  <ul>
+    <li><a href="https://brerez1-netizen.github.io/claude-code-course/sold/">מתוכנית להדמיה: שני ספקים על אותה דירה</a>. גוררים בין הספקים, ובחדרים הרטובים יש גם פריסות לקבלן ופריסות מרונדרות.</li>
+    <li><a href="https://brerez1-netizen.github.io/taba-game-/solo.html">מסלול התב"ע</a>, משחק השיעור בגרסת תרגול לבד.</li>
+    <li><a href="https://www.erezbaruchi.com">erezbaruchi.com</a>, אתר שלם שנבנה עם Claude Code.</li>
+    <li><a href="https://brerez1-netizen.github.io/claude-code-course/dizengoff/">כיכר דיזנגוף</a>, דיאגרמה עירונית שמדליקים בה שכבות.</li>
+  </ul>
+</section>
+
+<footer>קורס ה-AI, ארז ברוכי ונעמה עילם · הכתובות, הפקודות והמחירים נבדקו מול האתר הרשמי של Anthropic ב-10.12.2026 · הדירה, הלקוחות והנתונים בקבצי ההדגמה בדויים</footer>
+</div>
+</body>
+</html>
